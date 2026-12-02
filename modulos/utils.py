@@ -1,3 +1,5 @@
+import random
+
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
     """
     Solicitar un numero entero y capturar el ValueError si el usuario introduce letras o deja espacios vacios, seguir con el bucle
@@ -30,20 +32,23 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
         else:
             verdadero = True
     return texto            
-        
-
-
-
-
 
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
-    pass
-
-
-
-
-
+    """
+    Simular el lanzamiento de un dado devolviendo la suma total, Si es un Valor_forzado(None) se devuelve directamente, si las caras son
+    menos que 2, cambiar el dado a 2 caras y si la cantidad es menor o igual a 0, vamos a devolver un 0.
+    """
+    if valor_forzado is not None:
+        return valor_forzado
+    if cantidad <= 0:
+        return 0
+    caras = max(caras,2)
+    
+    total = 0
+    for i in range(cantidad):
+        total += random.randint(1,caras)
+    return total
 
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
