@@ -52,10 +52,15 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
 
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
-    pass
-
-
-
-if __name__ == "__main__":
-    probar = leer_entero("introduce un numero: ",1,10)
-    print(probar)
+    """
+    Determinar si un evento con probalidad (porcenate) 0 a 100 ocurre.Si porcentaje es menor <= 0 se regresa un Falso y si porcentaje es
+    >=100 se regresa un True, si valor_azar no es None, se utiliza dicho entero (1 a 100), hacer un return True si valor_azar <= porcentaje
+    """
+    aleatorio = random.randint(1,100)
+    if porcentaje <= 0:
+        return False
+    if porcentaje >= 100:
+        return True
+    if valor_azar is not None:
+        aleatorio = valor_azar
+    return aleatorio <= porcentaje
