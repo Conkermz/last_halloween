@@ -18,11 +18,19 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
     """"
     Leer una cadena de texto limpiando espacios externos y pasándola a minúsculas. si "permitir vacio es falso", repite la peticion si la 
-    cadena queda vacía, si se proporciona "opciones_validas" verifica que pertezca a la lista
+    cadena queda vacía, si se proporciona "opciones_validas" verifica que pertezca a la lista.
     """
-
-
-
+    verdadero = False
+    while not verdadero:
+        texto = (input(mensaje).strip().lower())
+        if texto == "" and not permitir_vacio: 
+            print("Por favor inserte el texto :D")
+        elif texto != "" and opciones_validas is not None and texto not in opciones_validas:
+            print(f"Estas son tus opciones: {opciones_validas}")
+        else:
+            verdadero = True
+    return texto            
+        
 
 
 
