@@ -17,6 +17,7 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
             print("Solo se aceptan numeros :D")
     return entero
 
+
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
     """"
     Leer una cadena de texto limpiando espacios externos y pasándola a minúsculas. si "permitir vacio es falso", repite la peticion si la 
