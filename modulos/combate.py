@@ -18,7 +18,19 @@ def crear_monstruo(tipo: str) -> dict:
     
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-    pass
+    """
+    utilizar 2 dados de 6 caras para determinar el dano, si el jugador porta la debilidad del monstruo
+    se suma +10 de dano critico al dano.
+    """
+    dano = random.randint(1,6) + random.randint(1,6)
+    if dados_manuales is not None:
+        dano = dados_manuales
+    critico = False
+    if monstruo["debilidad"] in jugador["inventario"]:
+        dano = dano + 10
+        critico = True
+    return (dano,critico)
+
     
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     """
