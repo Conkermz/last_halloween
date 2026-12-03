@@ -6,6 +6,8 @@ ARQUETIPOS = {"detective": {"vida_max": 110,"cordura_max": 90,"inventario": ["li
     "medico": {"vida_max": 100,"cordura_max": 100,"inventario": ["botiquin", "bisturi"],},
 }
 
+USAR_ITEMS = {"botiquin":{"vida":35, "cordura":0},"amuleto": {"vida": 0,"cordura":30}, "vela_negra": {"cordura":20, "vida":15}, "tonico": {"vida":20, "cordura": 15}
+}
 
 def calcular_estado_mental(cordura: int, vida: int) -> str:
     """
@@ -114,3 +116,23 @@ def tiene_item(jugador: dict, item: str) -> bool:
     if item in jugador["inventario"]:
         tiene_item = True
     return tiene_item
+
+
+def usar_item(jugador: dict, item: str) -> str:
+    """
+    limpiar item, si el jugador no tiene el item en la mochila, dar una aviso sin consumir el item, si tiene el item pero no esta se puede usar, enviar otro aviso.
+    si lo tiene y se puede usar modificar vida o cordura depende del item utilizado,enviar mensaje de que ha usado el item.
+    """
+    item = item.strip().lower()
+
+    if not tiene_item(jugador, item):
+        escribir = f"No tienes {item} en tu mochila"
+    elif item not in USAR_ITEMS:
+        escribir = f"{item}: No se puede utilizar"
+    else:
+        efecto = USAR_ITEMS[item]
+        modificar_vida(jugador, efecto["vida"])
+        modificar_cordura(jugador, efecto["cordura"])
+        eliminar_item(jugador, item)
+        escribir = f"Has utilziado{item}"
+    return escribir 
