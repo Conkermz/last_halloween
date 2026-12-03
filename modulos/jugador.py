@@ -89,3 +89,17 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
         verificado = True
     return verificado
 
+
+def eliminar_item(jugador: dict, item: str) -> bool:
+    """
+    vamos a limpiar la variable item, luego vamos a retirar el item si existe en la mochila y regrear un True,
+    si el item no esta en la mochila, regresar False.
+    """
+    item = item.strip().lower()
+
+    if item in jugador["inventario"]:
+        jugador["inventario"].remove(item)
+        verificado = True
+    else:
+        verificado = False
+    return verificado
