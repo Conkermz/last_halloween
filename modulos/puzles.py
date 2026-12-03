@@ -11,6 +11,30 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    """
+    Comparar que intento sea igual a codigo_secreto y enviar un "EXACTO", si intento no es igual a codigo_secreto:
+    si la diferencia es <= 15 enviar un "ARDIENTE_MAYOR" o "ADIENTE_MENOR"
+    si la diferencia es >= 15 envuar un "FRIO_MAYOR" o "FRIO_MENOR" 
+    """
+    aviso = ""
+    if intento == codigo_secreto:
+        aviso = "EXACTO"
+
+    if codigo_secreto > intento:
+        resta = codigo_secreto - intento
+    else:
+        resta = intento - codigo_secreto
+
+    if resta <= 15 and codigo_secreto > intento:
+        aviso = "ARDIENDO_MAYOR"
+    elif resta <= 15 and codigo_secreto < intento:
+        aviso = "ARDIENDO_MENOR"
+    elif resta >= 15 and codigo_secreto > intento:
+        aviso = "FRIO_MAYOR"
+    elif resta >= 15 and codigo_secreto < intento:
+        aviso = "FRIO_MENOR"
+    return aviso
+
     
 
 
@@ -25,7 +49,7 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
     """
-    limpiar la opcion_selecionda y regresar un true si esta dentro de opcines_seguras
+    limpiar la opcion_selecionda y regresar un true si esta dentro de opciones_seguras
     """
     opcion_elegida = opcion_elegida.strip().lower()
     desactivar = False
