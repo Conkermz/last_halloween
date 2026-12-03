@@ -72,4 +72,20 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
     return jugador["cordura"]
 
 
+def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    """
+    Limpiar el item y pasarlo a minuscula, si coges el item del inventario, el item ya no esta en la 
+    mochila y no es vacio, lo añadre y regresa True, en caso contrario regresar False.
+    """
+    limpiar_item = item.strip().lower()
+
+    mochila = jugador["inventario"]
+
+    if not limpiar_item or len(mochila) >= limite or limpiar_item in mochila:
+        verificado = False
+    else:
+        mochila.append(limpiar_item)
+        jugador["inventario"]
+        verificado = True
+    return verificado
 
