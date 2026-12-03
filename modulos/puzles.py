@@ -8,7 +8,7 @@ def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
 
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
     """
-    Comparar que dos cadenas de la misma longitud, contar cuando digitos estan en su lugar correspondiente y cuantos estan en otro sitio sin contar
+    Comparar que dos cadenas de la misma longitud, contar cuantos digitos estan en su lugar correspondiente y cuantos estan en otro sitio sin contar
     dos veces los numeros repetidos.
     si las longitudes son distintas devolver (0,0)
     """
@@ -19,16 +19,22 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
         sobran_secreto = []
         sobran_intento = []
 
-    i = 0
-    while i < len(intento):
-        if intento[i] == codigo_secreto[i]:
-            numeros_posicion += 1
-        else:
-            sobran_secreto.append(codigo_secreto[i])
-            sobran_intento.append(intento[i])
-        i +=1
-    return (numeros_posicion, numeros_fuera) 
+        i = 0
+        while i < len(intento):
+            if intento[i] == codigo_secreto[i]:
+                numeros_posicion += 1
+            else:
+                sobran_secreto.append(codigo_secreto[i])
+                sobran_intento.append(intento[i])
+            i +=1
 
+        j = 0
+        while j < len(sobran_intento):
+            if sobran_intento[j] in sobran_secreto:
+                numeros_fuera += 1
+                sobran_secreto.remove(sobran_intento[j])
+            j += 1
+    return (numeros_posicion, numeros_fuera) 
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
