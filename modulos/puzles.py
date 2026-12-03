@@ -35,8 +35,6 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
         aviso = "FRIO_MENOR"
     return aviso
 
-    
-
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     """
