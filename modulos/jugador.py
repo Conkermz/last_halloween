@@ -148,3 +148,15 @@ def esta_vivo(jugador: dict) -> bool:
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
         vivo = True
     return vivo
+
+
+def obtener_estado_formateado(jugador: dict) -> str:
+    """
+    Devolver un panel textual con las estadisticas del jugar y sus itemns en la mochila
+    """
+    texto = f"""*** Nombre: {jugador['nombre']}*** 
+    Vida: {jugador['vida']} 
+    Cordura: {jugador['cordura']} 
+    Estado: {calcular_estado_mental(jugador['cordura'],jugador['vida'])} 
+    Mochila: {jugador['inventario']} """
+    return texto
