@@ -15,8 +15,12 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
 
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
-    pass
-
+    """
+    Comprobar si el intento coincide con la solucion, se tiene que ignorar mayusculas y espacios
+    """
+    intento = intento.strip().lower()
+    solucion = solucion.strip().lower()
+    return solucion == intento
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
     pass
