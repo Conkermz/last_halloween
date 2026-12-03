@@ -6,8 +6,10 @@ ARQUETIPOS = {"detective": {"vida_max": 110,"cordura_max": 90,"inventario": ["li
     "medico": {"vida_max": 100,"cordura_max": 100,"inventario": ["botiquin", "bisturi"],},
 }
 
+
 USAR_ITEMS = {"botiquin":{"vida":35, "cordura":0},"amuleto": {"vida": 0,"cordura":30}, "vela_negra": {"cordura":20, "vida":15}, "tonico": {"vida":20, "cordura": 15}
 }
+
 
 def calcular_estado_mental(cordura: int, vida: int) -> str:
     """
@@ -136,3 +138,13 @@ def usar_item(jugador: dict, item: str) -> str:
         eliminar_item(jugador, item)
         escribir = f"Has utilziado{item}"
     return escribir 
+
+
+def esta_vivo(jugador: dict) -> bool:
+    """
+    verificar si la vida del jugar es mayor a 0 y la cordura es mayor a 0, devolver un true
+    """
+    vivo = False
+    if jugador["vida"] > 0 and jugador["cordura"] > 0:
+        vivo = True
+    return vivo
