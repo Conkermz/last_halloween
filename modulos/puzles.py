@@ -11,7 +11,7 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
-    pass
+    
 
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
@@ -22,5 +22,13 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     solucion = solucion.strip().lower()
     return solucion == intento
 
+
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
-    pass
+    """
+    limpiar la opcion_selecionda y regresar un true si esta dentro de opcines_seguras
+    """
+    opcion_elegida = opcion_elegida.strip().lower()
+    desactivar = False
+    if opcion_elegida in opciones_seguras:
+        desactivar = True
+    return desactivar   
