@@ -103,3 +103,14 @@ def eliminar_item(jugador: dict, item: str) -> bool:
     else:
         verificado = False
     return verificado
+
+
+def tiene_item(jugador: dict, item: str) -> bool:
+    """
+    Limpiar la palabra item, si item esta en el inventerio del jugador regresar un true
+    """
+    item = item.strip().lower()
+    tiene_item = False
+    if item in jugador["inventario"]:
+        tiene_item = True
+    return tiene_item
