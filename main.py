@@ -78,4 +78,4 @@ def main():
     print("=" * 60)
     print(f"\n{desc}\n")
 
-
+main()
