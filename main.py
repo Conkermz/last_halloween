@@ -78,4 +78,5 @@ def main():
     print("=" * 60)
     print(f"\n{desc}\n")
 
-main()
+if __name__ =="__main__":
+    main()
