@@ -52,10 +52,8 @@ def escena_capilla(jugador: dict) -> str:
     """
     sumar los turnos del jugador y confirmar en que escenario se encuentra, en este caso capilla.
     """
-
     jugador["turno"] += 1
-    
-    destino = leer_texto("Has entrado en la capilla,¿Quieres cruzar la puerta hacia la sotano o desvan ritual?, si deseas puedes volver a la sala anterior: ",
+    destino = leer_texto("Has entrado en la capilla. Puedes ir a botica, sotano o desvan_ritual: ",
     ["botica", "sotano", "desvan_ritual"])
     return destino
 
@@ -64,12 +62,13 @@ def escena_desvan_ritual(jugador: dict) -> str:
     """
     sumar los turnos del jugador y confirmar en que escenario se encuentra, en este caso desvan ritual.
     """
-
     jugador["turno"] += 1
-    
-    destino = leer_texto("Has entrado al Desvan ritual, solo puedes volver a las salas anteriores: ",["botica", "capilla"])
+    destino = leer_texto("Has entrado al Desvan ritual..., Tienes varias opciones: escapar, aceptar el pacto o volver a botica o capilla: ", 
+    ["escapar","pacto","botica","capilla"])
+    if destino == "escapar":
+        destino = "victoria"                    
     return destino
-
+  
 
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
     """
