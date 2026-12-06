@@ -64,12 +64,12 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
             cantidad = int(cantidad/2)
         if jugador["turno"] % 3 == 0:
             cantidad -= 4
-    
+
+    jugador["cordura"] += cantidad
+
     if jugador["cordura"] < 0:
         jugador["cordura"] = 0
-    
-    jugador["cordura"] += cantidad
-    
+        
     if jugador["cordura"] > jugador["cordura_max"]:
         jugador["cordura"] = jugador["cordura_max"]
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"],jugador["vida"])
