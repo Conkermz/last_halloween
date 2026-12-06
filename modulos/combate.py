@@ -1,6 +1,6 @@
 import random
-from modulos.utils import comprobar_probabilidad
-from modulos.jugador import modificar_vida, modificar_cordura, usar_item
+from modulos.utils import comprobar_probabilidad, leer_texto, leer_entero
+from modulos.jugador import modificar_vida, modificar_cordura, usar_item, esta_vivo
 
 def crear_monstruo(tipo: str) -> dict:
     """
@@ -99,3 +99,33 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
             "monstruo_derrotado": monstruo_derrotado,"mensaje":mensaje,
     }
 
+
+def ejecutar_combate(jugador: dict, tipo_monstruo: str) -> str:
+    """
+    hacer un combate completo por turnos donde tendremos que devolver: "victoria", "huida" o "derrota".
+    """
+    monstruo = crear_monstruo(tipo_monstruo)
+    print(f"¡Aparece {monstruo['nombre']}!")
+    resultado = "derrota"
+    terminado = False
+    acciones = {1: "atacar", 2: "calmarse", 3: "huir", 4: "usar_item"}
+    while not terminado and esta_vivo(jugador):
+        print(f"Tu vida: {jugador['vida']} | Enemigo: {monstruo['vida']}")
+        print("1) Atacar  2) Calmarse 3) Huir 4) Usar objeto")
+        opcion = leer_entero("Elige [1-4]: ", minimo=1, maximo=4)
+        accion = acciones[opcion]
+
+        objeto = ""
+        if accion == "usar_item":
+            objeto = leer_texto("¿Qué objeto?: ")
+
+        turno = resolver_turno_combate(jugador, monstruo, accion, objeto)
+        print(turno["mensaje"])
+
+        if turno["monstruo_derrotado"]:
+            resultado = "victoria"
+            terminado = True
+        elif turno["huida_exitosa"]:
+            resultado = "huida"
+            terminado = True
+    return resultado
