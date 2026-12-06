@@ -19,7 +19,7 @@ def crear_monstruo(tipo: str) -> dict:
     return monstruo
     
 
-def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None, bono_dano: int = 0) -> tuple:
     """
     utilizar 2 dados de 6 caras para determinar el dano, si el jugador porta la debilidad del monstruo
     se suma +10 de dano critico al dano.
@@ -31,6 +31,7 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
     if monstruo["debilidad"] in jugador["inventario"]:
         dano = dano + 10
         critico = True
+        dano = dano + bono_dano
     return (dano,critico)
 
     
@@ -109,6 +110,7 @@ def ejecutar_combate(jugador: dict, tipo_monstruo: str) -> str:
     resultado = "derrota"
     terminado = False
     acciones = {1: "atacar", 2: "calmarse", 3: "huir", 4: "usar_item"}
+    bono_dano = bono_dano + 1
     while not terminado and esta_vivo(jugador):
         print(f"Tu vida: {jugador['vida']} | Enemigo: {monstruo['vida']}")
         print("1) Atacar  2) Calmarse 3) Huir 4) Usar objeto")
