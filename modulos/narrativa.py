@@ -23,6 +23,65 @@ DESCRIPCIONES = {
         "de la que parece salir una canción infantil."),
 }
 
+DIARIOS = {
+    1: """Biblioteca, 14 de marzo de 1923
+
+El doctor Vidal ha vuelto a negar con la cabeza en el pasillo. Cree que no lo oigo. A Elisabeth le quedan dos inviernos, quizá menos.
+
+Anoche la oí toser desde mi despacho. Tiene nueve años y ya habla de la muerte con la calma de quien se ha resignado. Dice que los cuervos no mueren, que solo cambian de sitio. Yo la miré y le prometí que a ella le pasaría lo mismo. No sé si mentí.
+
+Esta casa lleva demasiado tiempo callada. A veces creo que escucha.
+
+Mañana bajaré al sótano a abrir los libros que mi abuelo quiso quemar. No me importa lo que cueste.""",
+    2: """Botica, 2 de julio de 1923
+
+Los libros de mi abuelo no hablan de curar. Hablan de intercambiar. Cada página repite lo mismo con distinta letra: nada se crea, nada se pierde, solo se traslada.
+
+He dejado de dormir en mi cama. Duermo aquí, entre los frascos, porque arriba el reloj del vestíbulo marca la misma hora desde hace semanas y nadie lo ha tocado.
+
+Ayer hice el primer ensayo con una paloma. Respiró de nuevo. Cuando la solté, no voló. Se quedó mirándome, quieta, y no parpadeó en toda la tarde.
+
+No se lo he contado a Marta, la cocinera. Esta mañana ha dejado de ponerme cubierto en la mesa. Dice que no sabía que yo seguía en la casa.""",
+    3: """Sótano, 1 de noviembre de 1923
+
+Anoche hice el intercambio. Ofrecí lo que el libro llama «un recuerdo con peso»: el más querido que tuviera. Pensé que sería fácil elegir.
+
+Elisabeth ha dormido hasta el mediodía sin toser. Por primera vez en meses tiene color en la cara. He llorado en el pasillo como un idiota.
+
+Pero esta mañana, al buscar el retrato de mi esposa para enseñárselo, he comprendido lo que di. Sé que se llamaba Clara. Sé que la quise. No recuerdo su cara. He mirado el retrato un cuarto de hora y es la de una desconocida.
+
+Y hay algo más. Elisabeth me ha sonreído desde la cama y ha dicho: «Ya no hace falta que lo repitas, papá. Ya lo sé todo». Yo no le había dicho nada.
+
+La tos ha vuelto a la tarde. Y esta vez, cuando tose, la casa tose con ella.""",
+    4: """Capilla, 12 de septiembre de 1924
+
+Ya sé lo que pide el ritual completo. Lo he leído tres veces para estar seguro de que no me engañaba.
+
+Una noche: la de Todos los Santos, cuando el velo es más fino y los muertos escuchan. Una hora: la medianoche, ni un minuto antes. Y un pago.
+
+El pago no puede ser un recuerdo, como la otra vez. Pide sangre de mi sangre, pero no la mía: la mía ya está vacía, la he gastado en recuerdos que no recupero. Tiene que ser sangre que descienda de mí y que vuelva sola a esta casa, por su propio pie.
+
+He guardado el colgante de Clara en la botica, en el último cajón. Es lo único que la casa no ha querido tocar. Servirá de ancla, de puente, de lo que haga falta.
+
+Marta se marchó el mes pasado. No me atreví a decirle que ya no recordaba su nombre cuando la vi irse.
+
+Dejo escrito aquí lo que el libro callaba: quien cruce la puerta esa noche no podrá salir sin que algo se quede en su lugar.""",
+    5: """Desván, 31 de octubre de 1924, antes del anochecer
+
+A quien lea esto: sé que vendrás. No sé cuándo, pero vendrás. El notario recibirá mi carta, la casa se encargará del resto, y tú llegarás creyendo que has heredado algo.
+
+No te heredo una casa. Te heredo una deuda.
+
+Tu sangre viene de mi hermano Anselm, que huyó de aquí a los veinte años y nunca miró atrás. Fue el único que entendió lo que se escondía en estos muros. Ahora sé que era el listo.
+
+Elisabeth murió esta primavera. Lo escribo por primera vez y la mano se me resiste. Lo que sube y baja las escaleras desde entonces tiene su voz y sus gestos, y sabe cosas que ella no podía saber. Ya no sé si debo traerla de vuelta o dejarla marchar.
+
+Esta noche haré lo que pueda con lo que me queda. Pero si estás leyendo esto, es que no bastó.
+
+Tienes dos caminos. Puedes terminar mi obra: el altar de la capilla, el colgante de Clara, tu sangre. Algo volverá. Algo se quedará. O puedes cerrar el velo con el colgante en el sótano y dejar que esto termine conmigo.
+
+No te pido perdón. Te pido que, hagas lo que hagas, lo hagas sabiendo la verdad.""",
+}
 
 def mostrar_sala(nombre_sala: str) -> None:
     """
@@ -32,6 +91,16 @@ def mostrar_sala(nombre_sala: str) -> None:
     print(nombre_sala.upper().replace("_"," "))
     print(DESCRIPCIONES[nombre_sala])
 
+
+def mostrar_diario(numero: int) -> None:
+    """
+    Muestra el texto del diario indicado
+    """
+    if numero in DIARIOS:
+        print(f"\n--- DIARIO DE LUCIAN HOLLENBECK ({numero}/5) ---")
+        print(DIARIOS[numero])
+    else:
+        print("Ese diario no existe.")
 
 def escena_vestibulo(jugador: dict) -> str:
     """
