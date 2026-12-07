@@ -23,6 +23,7 @@ DESCRIPCIONES = {
         "de la que parece salir una canción infantil."),
 }
 
+
 DIARIOS = {
     1: """Biblioteca, 14 de marzo de 1923
 
@@ -83,6 +84,7 @@ Tienes dos caminos. Puedes terminar mi obra: el altar de la capilla, el colgante
 No te pido perdón. Te pido que, hagas lo que hagas, lo hagas sabiendo la verdad.""",
 }
 
+
 def mostrar_sala(nombre_sala: str) -> None:
     """
     Mostrar el nombre de la sala y su descripcion indicada
@@ -102,6 +104,21 @@ def mostrar_diario(numero: int) -> None:
     else:
         print("Ese diario no existe.")
 
+
+def ofrecer_diario(jugador: dict, numero: int) -> None:
+    """
+    Preguntar al usuario si desea leer el diario y lo apunta como leido.
+    """ 
+    leidos = jugador.setdefault("diarios_leidos",[])
+    if numero in leidos:
+        print("Ya has leido este diario.")
+    else:
+        respuesta = leer_texto("Hay un diario aqui. Quieres leerlo? (si/no): ", ["si", "no"])
+        if respuesta == "si":
+            mostrar_diario(numero)
+            leidos.append(numero)
+
+
 def escena_vestibulo(jugador: dict) -> str:
     """
     Sumar los turnos del jugador y confirmar en que escenario se encuentra, en este caso vestibulo.
@@ -118,6 +135,7 @@ def escena_biblioteca(jugador: dict) -> str:
     """
     jugador["turno"] += 1
     mostrar_sala("biblioteca")
+    ofrecer_diario(jugador, 1)
     destino = leer_texto("Has entrado a la biblioteca.¿Quieres cruzar la puerta hacia botica o sotano?, Si deseas puedes volver a la sala anterior ",
     ["botica","sotano","vestibulo"])
     return destino
@@ -129,6 +147,7 @@ def escena_botica(jugador: dict) -> str:
     """
     jugador["turno"] += 1
     mostrar_sala("botica")
+    ofrecer_diario(jugador, 2)
     destino = leer_texto("Has entrado en la botica,¿Quierees cruzar la puerta hacia el desvan_ritual o la capilla?, Si deseas puedes volver a la sala anterior.: ",
     ["desvan_ritual","capilla","biblioteca"])
     return destino
@@ -140,6 +159,7 @@ def escena_sotano(jugador: dict) -> str:
     """
     jugador["turno"] += 1
     mostrar_sala("sotano")
+    ofrecer_diario(jugador, 3)
     destino = leer_texto("Has entrado en el sotano, Solo puedes volver a las salas anteriores: ",
     ["capilla","biblioteca"])
     return destino
@@ -151,6 +171,7 @@ def escena_capilla(jugador: dict) -> str:
     """
     jugador["turno"] += 1
     mostrar_sala("capilla")
+    ofrecer_diario(jugador, 4)
     destino = leer_texto("Has entrado en la capilla. Puedes ir a botica, sotano o desvan_ritual: ",
     ["botica", "sotano", "desvan_ritual"])
     return destino
@@ -162,6 +183,7 @@ def escena_desvan_ritual(jugador: dict) -> str:
     """
     jugador["turno"] += 1
     mostrar_sala("desvan_ritual")
+    ofrecer_diario(jugador, 5)
     destino = leer_texto("Has entrado al Desvan ritual..., Tienes varias opciones: escapar, aceptar el pacto o volver a botica o capilla: ", 
     ["escapar","pacto","botica","capilla"])
     if destino == "escapar":
