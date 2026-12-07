@@ -1,4 +1,4 @@
-from modulos.utils import leer_texto
+from modulos.utils import leer_texto, leer_entero
 
 escenario =  ["vestibulo","biblioteca","botica",
 "sotano", "capilla", "desvan_ritual"
@@ -119,13 +119,24 @@ def ofrecer_diario(jugador: dict, numero: int) -> None:
             leidos.append(numero)
 
 
+def elegir_destino(mensaje: str, opciones: list) -> str:
+    """
+    Muestra las opciones del destino enumeradas y devuelve la que elija el jugador.
+    """
+    print(mensaje)
+    for i, opcion in enumerate(opciones, start= 1):
+        print(f" {i}) {opcion.replace('_', ' ')}")
+    eleccion = leer_entero("Elige: ", minimo= 1, maximo=len(opciones))
+    return opciones[eleccion - 1]        
+
+
 def escena_vestibulo(jugador: dict) -> str:
     """
     Sumar los turnos del jugador y confirmar en que escenario se encuentra, en este caso vestibulo.
     """    
     jugador["turno"] += 1  
     mostrar_sala("vestibulo")
-    destino = leer_texto("Te encuentras en el vestibulo.tienes que avanzar y cruzar hacia la biblioteca: ",["biblioteca"])
+    destino = elegir_destino("¿A dónde quieres ir?", ["biblioteca"])
     return destino
 
 
@@ -136,8 +147,7 @@ def escena_biblioteca(jugador: dict) -> str:
     jugador["turno"] += 1
     mostrar_sala("biblioteca")
     ofrecer_diario(jugador, 1)
-    destino = leer_texto("Has entrado a la biblioteca.¿Quieres cruzar la puerta hacia botica o sotano?, Si deseas puedes volver a la sala anterior ",
-    ["botica","sotano","vestibulo"])
+    destino = elegir_destino("¿A dónde quieres ir?", ["botica", "sotano", "vestibulo"])
     return destino
 
 
@@ -148,8 +158,7 @@ def escena_botica(jugador: dict) -> str:
     jugador["turno"] += 1
     mostrar_sala("botica")
     ofrecer_diario(jugador, 2)
-    destino = leer_texto("Has entrado en la botica,¿Quierees cruzar la puerta hacia el desvan_ritual o la capilla?, Si deseas puedes volver a la sala anterior.: ",
-    ["desvan_ritual","capilla","biblioteca"])
+    destino = elegir_destino("¿A dónde quieres ir?", ["desvan_ritual", "capilla", "biblioteca"])
     return destino
 
 
@@ -160,8 +169,7 @@ def escena_sotano(jugador: dict) -> str:
     jugador["turno"] += 1
     mostrar_sala("sotano")
     ofrecer_diario(jugador, 3)
-    destino = leer_texto("Has entrado en el sotano, Solo puedes volver a las salas anteriores: ",
-    ["capilla","biblioteca"])
+    destino = elegir_destino("¿A dónde quieres ir?", ["capilla", "biblioteca"])
     return destino
 
 
@@ -172,8 +180,7 @@ def escena_capilla(jugador: dict) -> str:
     jugador["turno"] += 1
     mostrar_sala("capilla")
     ofrecer_diario(jugador, 4)
-    destino = leer_texto("Has entrado en la capilla. Puedes ir a botica, sotano o desvan_ritual: ",
-    ["botica", "sotano", "desvan_ritual"])
+    destino = elegir_destino("¿A dónde quieres ir?", ["botica", "sotano", "desvan_ritual"])
     return destino
 
 
@@ -184,8 +191,7 @@ def escena_desvan_ritual(jugador: dict) -> str:
     jugador["turno"] += 1
     mostrar_sala("desvan_ritual")
     ofrecer_diario(jugador, 5)
-    destino = leer_texto("Has entrado al Desvan ritual..., Tienes varias opciones: escapar, aceptar el pacto o volver a botica o capilla: ", 
-    ["escapar","pacto","botica","capilla"])
+    destino = elegir_destino("¿A dónde quieres ir?", ["escapar", "botica", "capilla", "pacto"])
     if destino == "escapar":
         destino = "victoria"                    
     return destino
